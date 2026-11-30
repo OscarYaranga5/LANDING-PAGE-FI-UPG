@@ -36,8 +36,7 @@ import EventsSection from '../components/EventsSection.astro';
       <ProgramExplorer />
       <div class="section-tail">
         <p>
-          Consulta la disponibilidad de cada programa en la convocatoria
-          vigente.
+          Consulta con admisión la disponibilidad y los detalles de cada programa.
         </p>
         <a class="text-link" href="/programas/">
           Conoce la oferta académica <Icon />
@@ -53,3 +52,51 @@ import EventsSection from '../components/EventsSection.astro';
   <TestimonialsSection />
   <CallToAction />
 </BaseLayout>
+
+<script>
+  const targets = [
+    '.events-heading', '.events-stage',
+    '#programas .section-heading', '.program-grid > *',
+    '.discover-heading', '.discover-grid > *',
+    '.news-heading', '.news-grid > *',
+    '.testimonials-heading', '.testimonials-grid > *',
+    '.cta-inner > div', '.cta-inner > a',
+  ];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (entry.target.matches(':focus-within')) continue;
+        const side = entry.target.getAttribute('data-entry-side');
+        const distance = matchMedia('(max-width: 767px)').matches ? 24 : 72;
+        const offset = side === 'left' ? -distance : distance;
+        const animation = entry.target.animate(
+          [{ transform: `translateX(${offset}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+          { duration: 2000, delay: Math.min(order++, 3) * 50, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' },
+        );
+        const finish = () => animation.cancel();
+        entry.target.addEventListener('focusin', finish, { once: true });
+        motion.addEventListener('change', finish);
+        animation.finished.catch(() => {}).finally(() => {
+          entry.target.removeEventListener('focusin', finish);
+          motion.removeEventListener('change', finish);
+        });
+      }
+    });
+    document.querySelectorAll(targets.join(',')).forEach((element, index) => {
+      element.setAttribute('data-entry-side', index % 2 === 0 ? 'left' : 'right');
+      observer.observe(element);
+    });
+    motion.addEventListener('change', () => observer.disconnect(), { once: true });
+  }
+</script>
+
+<style is:global>
+  #contenido:has(.admissions-hero) {
+    overflow-x: clip;
+  }
+</style>

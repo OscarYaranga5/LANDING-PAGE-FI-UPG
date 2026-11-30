@@ -1,0 +1,418 @@
+{
+ "start": "2026-11-26T21:01:01.558Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-26T21:08:48.688Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-26T21:11:18.357Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-26T21:13:45.054Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 7,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "../../public/seguridad-ocupacional/index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "Seguridad y salud ocupacional",
+  "primary": "Consultar la guía",
+  "rounds": 3,
+  "start": "2026-11-26T21:01:01.558Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "de5d1e82c0c7680f:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "de5d1e82c0c7680f",
+ "page": "../../public/seguridad-ocupacional/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "cta",
+    "where": "section#revision \"Antes del turno\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "section#revision \"Antes del turno\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "header.mast.nav \"Saltar al contenido SSO Inicio Prevenció\"",
+    "msg": "left edge at 52px, 20px off the page margin at 72px (11 elements, like h1)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "header.mast.nav \"Saltar al contenido SSO Inicio Prevenció\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "section#inicio > div.wrap.hero-inner > div.quicklinks \"Prevención de riesgosPeligros y medidas \"",
+    "msg": "a strip docked in the hero is 116px tall: at most 96px on a desktop (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "section#inicio > div.wrap.hero-inner > div.quicklinks \"Prevención de riesgosPeligros y medidas \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.mast.nav \"Saltar al contenido SSO InicioPrevención\"",
+    "msg": "the nav's first box starts at 69px and its last ends at 1367px, not on its .wrap at 73-1367px (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.mast.nav \"Saltar al contenido SSO InicioPrevención\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.mast.nav > a.skip-link \"Saltar al contenido\"",
+    "msg": "\"Saltar al contenido\" runs 69-231px, outside the container lines of the nav at 73-1367px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.mast.nav > a.skip-link \"Saltar al contenido\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "section#inicio > div.wrap.hero-inner > div.intro.hero-text > p.eyebrow \"GUÍA DE CAMPO\"",
+    "msg": "body text over a picture reads at 4.3:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "section#inicio > div.wrap.hero-inner > div.intro.hero-text > p.eyebrow \"GUÍA DE CAMPO\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#revision section.chapter.review \"Antes del turno Marca lo que ya \"",
+    "msg": "framed, 12px of #prevencion section.chapter.prevention \"Prevención de riesgosEmpieza por\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#revision section.chapter.review \"Antes del turno Marca lo que ya \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "header.mast.nav > div.wrap.mast-inner > a.head-action \"Lista de verificación\"",
+    "msg": "\"Lista de verificación\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Consultar la guía\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Consultar la guía\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.wrap.review-grid > div.sheet > fieldset > legend \"Lista de verificación\"",
+    "msg": "left edge at 74px, 2px off the page margin at 72px (11 elements, like p)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "nav#nav > a:nth-of-type(3) \"Recursos\"",
+    "msg": "\"Recursos\" goes to #recursos, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#inicio > div.wrap.hero-inner > div.quicklinks > a:nth-of-type(3) \"Biblioteca de consulta Guías de la OIT\"",
+    "msg": "\"Biblioteca de consulta Guías de la OIT\" goes to #recursos, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#revision > div.wrap.review-grid > div.sheet > a.btn.sources-btn \"Consultar las fuentes\"",
+    "msg": "\"Consultar las fuentes\" goes to #recursos, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (pexels): the page credits pexels; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "nav#nav > a:nth-of-type(1) \"Inicio\"",
+    "msg": "\"Inicio\" opens a section headed \"Seguridad y salud ocupacional.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "nav#nav > a:nth-of-type(3) \"Recursos\"",
+    "msg": "\"Recursos\" opens a section headed \"Biblioteca de consulta\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "progress-bar",
+    "where": "section#revision > div.wrap.review-grid > div.sheet > progress \"Antes del turno Marca lo que ya revisast\"",
+    "msg": "a progress or meter bar on the page, like the one in \"Antes del turno Marca lo que y\": the house rules have no drag or progress bars",
+    "fix": "show the figure in words or as a number (\"2 of 5 done\"), not as a bar that fills",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-pair",
+    "where": "section#prevencion > div.wrap > div.section-intro \"Prevención de riesgosEmpieza por lo que \"",
+    "msg": "the split's columns are off the page's one pair of lines: its left column ends at 505px, not 24px before the right one (708px) or a column before it (598px) (it is in a scroll scene: told as a WARN) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 76,
+   "layout": 15
+  }
+ },
+ "open": [
+  {
+   "check": "cta",
+   "where": "section#revision \"Antes del turno\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "section#revision \"Antes del turno\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "header.mast.nav \"Saltar al contenido SSO Inicio Prevenció\"",
+   "msg": "left edge at 52px, 20px off the page margin at 72px (11 elements, like h1)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "header.mast.nav \"Saltar al contenido SSO Inicio Prevenció\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "section#inicio > div.wrap.hero-inner > div.quicklinks \"Prevención de riesgosPeligros y medidas \"",
+   "msg": "a strip docked in the hero is 116px tall: at most 96px on a desktop (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "section#inicio > div.wrap.hero-inner > div.quicklinks \"Prevención de riesgosPeligros y medidas \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.mast.nav \"Saltar al contenido SSO InicioPrevención\"",
+   "msg": "the nav's first box starts at 69px and its last ends at 1367px, not on its .wrap at 73-1367px (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.mast.nav \"Saltar al contenido SSO InicioPrevención\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.mast.nav > a.skip-link \"Saltar al contenido\"",
+   "msg": "\"Saltar al contenido\" runs 69-231px, outside the container lines of the nav at 73-1367px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.mast.nav > a.skip-link \"Saltar al contenido\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "section#inicio > div.wrap.hero-inner > div.intro.hero-text > p.eyebrow \"GUÍA DE CAMPO\"",
+   "msg": "body text over a picture reads at 4.3:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "section#inicio > div.wrap.hero-inner > div.intro.hero-text > p.eyebrow \"GUÍA DE CAMPO\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#revision section.chapter.review \"Antes del turno Marca lo que ya \"",
+   "msg": "framed, 12px of #prevencion section.chapter.prevention \"Prevención de riesgosEmpieza por\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#revision section.chapter.review \"Antes del turno Marca lo que ya \""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 12,
+ "at": "2026-11-26T21:13:45.057Z",
+ "openTold": true
+}

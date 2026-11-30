@@ -21,21 +21,21 @@ export type Testimonial = TestimonialBase &
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'gestion-publica',
-    program: 'Maestría en Gestión Pública',
-    area: 'Gestión pública',
+    id: 'ciberseguridad',
+    program: 'Maestría en Ciberseguridad',
+    area: 'Ciberseguridad',
     status: 'pending',
   },
   {
-    id: 'docencia-investigacion',
-    program: 'Maestría en Docencia Superior e Investigación',
-    area: 'Docencia e investigación',
+    id: 'inteligencia-artificial',
+    program: 'Maestría en Inteligencia Artificial',
+    area: 'Inteligencia artificial',
     status: 'pending',
   },
   {
-    id: 'administracion',
-    program: 'Doctorado en Administración',
-    area: 'Administración',
+    id: 'cloud-engineering',
+    program: 'Doctorado en Cloud Engineering',
+    area: 'Cloud engineering',
     status: 'pending',
   },
 ];

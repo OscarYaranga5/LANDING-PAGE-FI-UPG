@@ -416,3 +416,97 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Identidad visual compartida con el hero de la portada. */
+:root {
+  --blue: #315fc4;
+  --blue-hover: #244ca9;
+  --navy: #111c38;
+  --ink: #1c2b47;
+  --muted: #59677f;
+  --line: #d8e2f0;
+  --soft: #f1f5fb;
+  --display: 'Bebas Neue', 'Manrope Variable', sans-serif;
+}
+body { background: #f8faff; }
+::selection { background: #315fc4; color: white; }
+:focus-visible { outline-color: #4d7fe0; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: .01em; line-height: 1; }
+h1 { font-size: clamp(3.8rem, 7vw, 6.8rem); }
+h2 { font-size: clamp(2.8rem, 4.3vw, 4.5rem); }
+h3, h4 { font-family: 'Manrope Variable', sans-serif; letter-spacing: -.035em; }
+.section { padding-block: clamp(74px, 8vw, 112px); }
+.section--soft, .purpose-section, .page-intro, .detail-hero { background: #eef4fb; }
+.eyebrow { color: #315fb5; }
+.label-line { background: #315fb5; }
+.muted-title { color: #8196b5; }
+.button { border-radius: 100px; padding-inline: 25px; background: var(--blue); border-color: var(--blue); }
+.button--white { background: white; border-color: white; color: var(--navy); }
+.button--outline { background: transparent; color: var(--ink); }
+.text-link { color: var(--blue); }
+.site-header::before { background: rgba(249,247,252,.97); }
+.main-nav > a:not(.button) { color: var(--ink); }
+.main-nav > a[aria-current='page']:not(.button) { color: var(--blue); }
+.main-nav > a:not(.button):hover { color: var(--blue); }
+.main-nav > a:not(.button) {
+  font-size: 1.12rem;
+  line-height: 1.2;
+  letter-spacing: .015em;
+}
+.main-nav > .nav-cta:not(.button) { font-size: 1.12rem; }
+.page-intro { background: linear-gradient(115deg, #101f42, #274e83); color: white; }
+.page-intro p, .page-intro .breadcrumbs, .page-intro .eyebrow { color: #dce8fa; }
+.page-intro h1 { max-width: 1000px; }
+.page-intro .intro-ring { opacity: .18; }
+.program-card, .contact-form-card { border-radius: 14px; }
+.program-card { border-color: #e1e9f4; box-shadow: 0 10px 30px #152d520a; }
+.program-card:hover { box-shadow: 0 18px 42px #152d521c; }
+.program-body h3 { font-family: 'Manrope Variable', sans-serif; }
+.program-badge { background: #152a50; }
+.filter-button.is-active { color: var(--blue); border-color: var(--blue); }
+.purpose-art { border-radius: 14px 14px 92px 14px; }
+.community-section, .site-footer { background: #0e1a36; }
+.cta-section { background: linear-gradient(105deg, #122346, #315a91); }
+.cta-inner h2 { font-size: clamp(2.7rem, 4vw, 4.4rem); }
+.footer-grid h2 { font: 400 1.6rem/1 var(--display); letter-spacing: .01em; }
+.detail-hero img { border-radius: 14px 14px 72px 14px; }
+.page-intro.page-intro--image { position: relative; isolation: isolate; background: #0c2855; }
+.page-intro-image {
+  position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.page-intro--image::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, #061a3d80, transparent 68%);
+}
+.page-intro--image > .container { min-height: 410px; padding-block: 42px 70px; }
+.page-intro--image h1 { max-width: 670px; }
+.page-intro--image p { max-width: 510px; }
+@media (max-width: 767px) {
+  h1 { font-size: clamp(3.2rem, 13vw, 4.7rem); }
+  h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .cta-inner h2 { font-size: clamp(2.7rem, 10vw, 3.6rem); }
+  .page-intro-image { height: 215px; object-position: right center; }
+  .page-intro--image::before { background: linear-gradient(0deg, #0c2855 25%, transparent 65%); }
+  .page-intro--image > .container { min-height: 0; padding-block: 230px 48px; }
+  .page-intro--image .breadcrumbs { position: absolute; top: 24px; left: 0; }
+}
+@media (max-width: 1099px) {
+  .main-nav > a:not(.button), .main-nav > .nav-cta:not(.button) {
+    font-size: 1.3rem;
+  }
+}
+
+/* Mayor legibilidad en el explorador de programas de la portada. */
+#programas .eyebrow { font-size: .85rem; }
+#programas .section-title { font-size: clamp(3.2rem, 4.7vw, 5rem); }
+#programas .section-heading > p { max-width: 390px; font-size: 1.1rem; line-height: 1.65; }
+#programas .filter-button { font-size: 1rem; }
+#programas .filter-button span { font-size: .75rem; }
+#programas .filter-note { font-size: .85rem; }
+@media (max-width: 767px) {
+  #programas .eyebrow { font-size: .75rem; }
+  #programas .section-title { font-size: clamp(2.8rem, 10vw, 3.8rem); }
+  #programas .section-heading > p { font-size: 1rem; }
+  #programas .filter-button { font-size: .92rem; }
+}

@@ -1,5 +1,14 @@
 ---
-interface Props { eyebrow: string; title: string; description: string }
-const { eyebrow, title, description } = Astro.props;
+interface Props { eyebrow: string; title: string; description: string; image?: string }
+const { eyebrow, title, description, image } = Astro.props;
 ---
-<section class="page-intro"><div class="container"><nav aria-label="Ruta de navegación" class="breadcrumbs"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>{eyebrow}</span></nav><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><span class="intro-ring" aria-hidden="true"></span></div></section>
+<section class:list={['page-intro', { 'page-intro--image': image }]}>
+  {image && <img class="page-intro-image" src={image} alt="" width="2172" height="724" fetchpriority="high" />}
+  <div class="container">
+    <nav aria-label="Ruta de navegación" class="breadcrumbs"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>{eyebrow}</span></nav>
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {!image && <span class="intro-ring" aria-hidden="true"></span>}
+  </div>
+</section>

@@ -1,370 +1,144 @@
 ---
+import '@fontsource/bebas-neue/latin-400.css';
 import Icon from './Icon.astro';
 import { programs } from '../data/programs';
 
-// Los indicadores salen del catálogo; evitar cifras institucionales de muestra.
-const highlights = [
-  {
-    icon: 'book' as const,
-    title: `${programs.filter((program) => program.type === 'Maestría').length} maestrías`,
-    detail: 'Para seguir creciendo',
-  },
-  {
-    icon: 'spark' as const,
-    title: `${programs.filter((program) => program.type === 'Doctorado').length} doctorado`,
-    detail: 'Una nueva perspectiva',
-  },
-  {
-    icon: 'globe' as const,
-    title: 'Cañete, Perú',
-    detail: 'Conocimiento que conecta',
-  },
-  {
-    icon: 'check' as const,
-    title: 'Formación presencial',
-    detail: 'Aprende y comparte',
-  },
-];
+const masters = programs.filter((program) => program.type === 'Maestría').length;
+const doctorates = programs.filter((program) => program.type === 'Doctorado').length;
 ---
 
 <section class="admissions-hero" aria-labelledby="hero-title">
-  <div class="hero-scene">
-    <img
-      class="scene-photo"
-      src="/images/hero-posgrado.webp"
-      alt="Tres graduados con toga y birrete celebrando en un campus universitario; fotografía referencial"
-      width="1920"
-      height="1280"
-      fetchpriority="high"
-    />
-    <div class="scene-overlay" aria-hidden="true"></div>
-    <div class="container scene-content">
-      <div class="scene-copy">
-        <p class="scene-kicker">
-          APRENDE <span>·</span> CRECE <span>·</span> TRANSFORMA TU FUTURO
-        </p>
-        <h1 id="hero-title">
-          Prepárate para
-          <br />
-          liderar lo que
-          <br />
-          <span class="scene-title-accent">sigue.</span>
-        </h1>
-        <p class="scene-description">
-          Tu experiencia merece un nuevo horizonte. Conecta el conocimiento con
-          tu propósito y transforma tu siguiente etapa profesional.
-        </p>
-        <div class="scene-actions">
-          <a href="#programas" class="button">
-            Encuentra tu programa <Icon />
-          </a>
-          <a href="/nosotros/" class="scene-secondary">
-            <Icon name="book" size={19} /> Conoce Posgrado UNDC
-          </a>
+  <div class="stage">
+    <img class="art" src="/images/hero-ingenieria.webp" alt="" width="1672" height="941" fetchpriority="high" />
+    <div class="container hero-scene">
+      <div class="lead">
+        <h1 id="hero-title"><span>Tu título</span> <span>fue solo</span> <span>el comienzo</span></h1>
+        <div class="actions">
+          <a class="primary" href="#programas">Encuentra tu programa <Icon size={17} /></a>
+          <a class="secondary" href="/nosotros/">Conoce Posgrado UNDC</a>
         </div>
       </div>
-      <span class="scene-reference">Imagen referencial</span>
+      <div class="overview">
+        <div class="intro">
+          <h2>Posgrado UNDC</h2>
+          <p>Explora los programas de la Universidad Nacional de Cañete y elige tu siguiente paso profesional.</p>
+        </div>
+        <ul class="facts" aria-label="Oferta académica">
+          <li><strong>{masters}</strong> {masters === 1 ? 'maestría' : 'maestrías'}</li>
+          <li><strong>{doctorates}</strong> {doctorates === 1 ? 'doctorado' : 'doctorados'}</li>
+        </ul>
+        <p class="location"><Icon name="pin" size={15} /> Cañete, Perú · Presencial</p>
+      </div>
     </div>
   </div>
-  <!-- La banda permanece en el flujo y se superpone con margen negativo.
-       Así crece con el contenido en móvil sin tapar botones ni otras secciones. -->
-  <div class="container hero-highlights">
-    <ul aria-label="Posgrado UNDC en un vistazo">
-      {highlights.map((item) => (
-        <li>
-          <span class="highlight-icon">
-            <Icon name={item.icon} size={25} />
-          </span>
-          <div>
-            <strong>{item.title}</strong>
-            <span>{item.detail}</span>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
 </section>
+<script>
+  const scene = document.querySelector<HTMLElement>('.hero-scene')!;
+  const title = scene.querySelector('h1')!;
+  const intro = scene.querySelector<HTMLElement>('.intro')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  let frame = 0;
+  function updateParallax() {
+    frame = 0;
+    const bounds = scene.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
+    const travel = Math.min(16, scene.clientWidth * 0.025);
+    title.style.transform = 'translateY(' + progress * travel + 'px)';
+    intro.style.transform = 'translateY(' + -progress * travel * 0.6 + 'px)';
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(updateParallax);
+  }
+  function observeScroll(active: boolean) {
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (active && !motion.matches) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      schedule();
+    }
+  }
+  let visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      observeScroll(visible);
+    }).observe(scene);
+  } else {
+    observeScroll(true);
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      title.style.removeProperty('transform');
+      intro.style.removeProperty('transform');
+    }
+    observeScroll(visible);
+  });
+</script>
 <style>
-  /* Estilos encapsulados: se reutilizan los colores existentes sin alterar
-     la cabecera, las tarjetas ni las demás páginas. */
-  .admissions-hero {
-    background: var(--white);
-    padding-bottom: 28px;
+  .admissions-hero { background: var(--soft); color: white; }
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: linear-gradient(108deg, #080c20 8%, #111631 43%, #204974 75%, #4477aa 100%);
+  }
+  .art {
+    position: absolute; z-index: -1; inset: 0 auto 0 0; height: 100%; width: 81%;
+    object-fit: cover; object-position: 76% 50%;
+    mask-image: linear-gradient(to right, transparent 5%, #0008 34%, black 55%, black 82%, transparent);
+    mix-blend-mode: screen;
   }
   .hero-scene {
-    position: relative;
-    isolation: isolate;
-    background: var(--navy);
-    color: var(--white);
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; padding-block: clamp(54px, 6vw, 96px);
+    min-height: clamp(540px, 43vw, 740px);
   }
-  .scene-photo {
-    position: absolute;
-    z-index: -2;
-    inset: 0 0 0 auto;
-    width: 75%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 70%;
+  h1 {
+    font: 400 clamp(5rem, 8.2vw, 8.65rem)/.87 'Bebas Neue', var(--display);
+    text-transform: uppercase; letter-spacing: -.018em; text-wrap: initial;
   }
-  .scene-overlay {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-      linear-gradient(
-        90deg,
-        var(--navy) 0%,
-        rgba(16, 35, 74, 0.98) 27%,
-        rgba(16, 35, 74, 0.82) 42%,
-        rgba(16, 35, 74, 0.12) 68%,
-        rgba(16, 35, 74, 0.02) 100%
-      ),
-      linear-gradient(0deg, rgba(16, 35, 74, 0.65), transparent 40%);
+  h1 span { display: block; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  .actions a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 48px; padding: 12px 20px; border-radius: 30px; font-size: .85rem; font-weight: 700;
   }
-  .scene-content {
-    position: relative;
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    padding-block: 70px 110px;
+  .primary { background: #e1e6ff; color: #15294f; }
+  .secondary { background: #0c102b99; color: white; border: 1px solid #aabbd2; }
+  .overview { flex: 0 0 clamp(204px, 18vw, 268px); }
+  h2 { font-size: clamp(1.5rem, 2.1vw, 2.2rem); line-height: 1.08; letter-spacing: -.035em; }
+  .intro p { margin-top: 12px; color: #f4f8ff; font-size: .93rem; line-height: 1.55; }
+  .facts { display: grid; gap: 8px; list-style: none; margin: 32px 0 12px; padding: 0; }
+  .facts li {
+    display: flex; align-items: baseline; gap: 12px; padding: 9px 20px;
+    background: #122548; color: #dce9ff; border-radius: 9px; font-size: .86rem;
   }
-  .scene-copy {
-    max-width: 52%;
+  .facts strong { font: 400 2.8rem/1.15 'Bebas Neue', var(--display); color: white; }
+  .location { display: flex; align-items: center; gap: 5px; color: white; font-size: .75rem; }
+  .actions a:focus-visible { outline-color: white; }
+  @media (hover: hover) {
+    .primary:hover { background: white; }
+    .secondary:hover { background: #24436e; }
   }
-  .scene-kicker {
-    color: #d8e1f3;
-    font-size: 0.65rem;
-    font-weight: 650;
-    letter-spacing: 0.14em;
-    margin-bottom: 26px;
-  }
-  .scene-kicker span {
-    color: #9bbaff;
-    margin-inline: 8px;
-  }
-  .scene-copy h1 {
-    color: var(--white);
-    font-size: clamp(3rem, 4.8vw, 4.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.045em;
-    font-weight: 750;
-  }
-  .scene-title-accent {
-    display: inline-block;
-    color: #9bbaff;
-    font-weight: 750;
-  }
-  .scene-description {
-    max-width: 440px;
-    color: #e1e8f5;
-    margin-top: 25px;
-    font-size: 0.95rem;
-    line-height: 1.8;
-  }
-  .scene-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-  }
-  .scene-actions .button {
-    padding-inline: 20px;
-    font-size: 0.8rem;
-    gap: 14px;
-  }
-  .scene-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 54px;
-    padding: 15px 18px;
-    border: 1px solid #ffffff80;
-    border-radius: 6px;
-    color: white;
-    background: #10234a55;
-    font-size: 0.8rem;
-    font-weight: 600;
-    transition:
-      background 0.2s,
-      border-color 0.2s;
-  }
-  .scene-secondary:hover {
-    background: var(--navy);
-    border-color: white;
-  }
-  .scene-actions a:focus-visible {
-    outline-color: white;
-  }
-  .scene-reference {
-    position: absolute;
-    right: 0;
-    bottom: 65px;
-    color: white;
-    background: #10234a80;
-    padding: 2px 7px;
-    border-radius: 3px;
-    font-size: 0.57rem;
-  }
-  .hero-highlights {
-    position: relative;
-    z-index: 1;
-    margin-top: -43px;
-  }
-  .hero-highlights ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    list-style: none;
-    margin: 0;
-    padding: 27px 20px;
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: 0 12px 35px #10234a0c;
-  }
-  .hero-highlights li {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-inline: 22px;
-  }
-  .hero-highlights li + li {
-    border-left: 1px solid var(--line);
-  }
-  .highlight-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    color: var(--blue);
-    background: var(--soft);
-  }
-  .hero-highlights strong {
-    display: block;
-    color: var(--navy);
-    font-family: var(--display);
-    font-size: 0.88rem;
-    font-weight: 750;
-    line-height: 1.4;
-  }
-  .hero-highlights li div > span {
-    display: block;
-    color: var(--muted);
-    margin-top: 5px;
-    font-size: 0.65rem;
-    line-height: 1.5;
-  }
-  @media (max-width: 1099px) {
-    .hero-highlights ul {
-      padding-inline: 10px;
+  @media (min-width: 1100px) { .admissions-hero { padding-top: 94px; } }
+  @media (max-width: 800px) {
+    .stage { background: linear-gradient(145deg, #080c20 20%, #171935 64%, #2a5684); }
+    .hero-scene { display: grid; gap: 32px; padding-block: 44px 28px; min-height: 0; }
+    .art {
+      inset: 0 0 auto auto; width: 85%; height: clamp(280px, 65vw, 455px);
+      object-position: 78% center;
+      mask-image: linear-gradient(0deg, transparent, black 28%), linear-gradient(90deg, transparent, black 52%);
+      mask-composite: intersect;
     }
-    .hero-highlights li {
-      padding-inline: 12px;
-      gap: 10px;
-    }
-    .highlight-icon {
-      width: 34px;
-      height: 38px;
-    }
-    .hero-highlights strong {
-      font-size: 0.77rem;
-    }
+    h1 { font-size: clamp(4.2rem, 12vw, 6rem); }
+    .actions { margin-top: 26px; gap: 8px; }
+    .actions a { font-size: .8rem; min-height: 44px; padding: 10px 14px; }
+    .overview { border-top: 1px solid #ffffff40; padding-top: 20px; }
+    .intro p { margin-top: 8px; max-width: 49ch; }
+    .facts { grid-template-columns: repeat(2, 1fr); margin: 18px 0 10px; }
+    .facts li { padding-inline: 15px; }
   }
-  @media (min-width: 1100px) {
-    /* Espacio de seguridad para la cabecera translúcida superpuesta. */
-    .scene-content { padding-top: 170px; min-height: 720px; }
-  }
-  @media (max-width: 767px) {
-    /* En móvil la foto ocupa una cabecera propia: evita superponer el
-       titular a los rostros y mantiene legibles los botones sin oscurecerla. */
-    .scene-content {
-      min-height: 0;
-      padding-block: 305px 100px;
-    }
-    .scene-photo {
-      width: 100%;
-      height: 350px;
-      object-position: center 60%;
-    }
-    .scene-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(16, 35, 74, 0.02) 0px,
-        rgba(16, 35, 74, 0.08) 190px,
-        var(--navy) 340px
-      );
-    }
-    .scene-copy {
-      max-width: 100%;
-    }
-    .scene-copy h1 {
-      font-size: clamp(2.8rem, 9.8vw, 4.3rem);
-    }
-    .scene-kicker {
-      font-size: 0.56rem;
-      letter-spacing: 0.09em;
-      line-height: 1.8;
-      margin-bottom: 23px;
-    }
-    .scene-kicker span {
-      margin-inline: 3px;
-    }
-    .scene-description {
-      font-size: 0.9rem;
-      max-width: 390px;
-    }
-    .scene-actions {
-      gap: 12px;
-    }
-    .scene-actions .button,
-    .scene-secondary {
-      font-size: 0.75rem;
-      min-height: 50px;
-    }
-    .scene-reference {
-      top: 20px;
-      bottom: auto;
-    }
-    .hero-highlights ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 10px;
-    }
-    .hero-highlights li {
-      padding: 18px 10px;
-    }
-    .hero-highlights li:nth-child(3) {
-      border-left: none;
-    }
-    .hero-highlights li:nth-child(n + 3) {
-      border-top: 1px solid var(--line);
-    }
-    .hero-highlights li div > span {
-      font-size: 0.6rem;
-    }
-  }
-  @media (max-width: 389px) {
-    .scene-actions {
-      align-items: stretch;
-      flex-direction: column;
-    }
-    .hero-highlights li {
-      gap: 8px;
-      padding-inline: 6px;
-    }
-    .highlight-icon {
-      width: 26px;
-      background: none;
-    }
-    .highlight-icon :global(svg) {
-      width: 22px;
-    }
-    .hero-highlights strong {
-      font-size: 0.7rem;
-    }
-  }
+  @media (prefers-reduced-motion: reduce) { h1, .intro { transform: none !important; } }
 </style>

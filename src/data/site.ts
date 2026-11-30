@@ -29,8 +29,8 @@ export const admissionSteps = [
 ];
 
 export const faqs = [
-  { question: '¿Qué programas puedo estudiar?', answer: 'Puedes explorar las maestrías en Gestión Pública y en Docencia Superior e Investigación, y el Doctorado en Administración. Consulta con admisión qué programas tienen convocatoria vigente.' },
-  { question: '¿Cuál es la modalidad de estudio?', answer: 'Las fichas institucionales consultadas indican modalidad presencial. Confirma la modalidad y los horarios de la convocatoria que te interesa antes de postular.' },
+  { question: '¿Qué programas puedo estudiar?', answer: 'Puedes explorar las maestrías en Ciberseguridad e Inteligencia Artificial, y el Doctorado en Cloud Engineering. Consulta con admisión qué programas tienen convocatoria vigente.' },
+  { question: '¿Cuál es la modalidad de estudio?', answer: 'La modalidad de cada programa debe confirmarse con admisión en la convocatoria vigente.' },
   { question: '¿Cómo consulto los requisitos y la inversión?', answer: 'Contacta al equipo de posgrado por correo o teléfono. Los requisitos, las tarifas y las fechas deben verificarse en el prospecto de la convocatoria vigente.' },
   { question: '¿Puedo inscribirme desde esta página?', answer: 'Esta página presenta los programas y te orienta. La inscripción se realiza en el portal institucional de admisión, al que puedes acceder desde la sección Admisión.' },
 ];

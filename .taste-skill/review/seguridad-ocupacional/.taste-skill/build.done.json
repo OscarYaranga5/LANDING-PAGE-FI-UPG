@@ -1,0 +1,11 @@
+{
+ "page": "../../public/seguridad-ocupacional/index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "Seguridad y salud ocupacional",
+ "primary": "Consultar la guía",
+ "rounds": 3,
+ "start": "2026-11-26T21:01:01.558Z",
+ "by": "gate.mjs --start"
+}

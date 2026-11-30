@@ -77,6 +77,25 @@ const { items } = Astro.props;
     display: flex;
     flex-direction: column;
   }
+  :global(.news-section) .news-card {
+    padding: 12px;
+    border: 1px solid #ffffff50;
+    border-radius: 20px;
+    background: #edf5ff24;
+    box-shadow: 0 18px 50px #080a1b38;
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
+    backdrop-filter: blur(20px) saturate(125%);
+  }
+  :global(.news-section) .news-image { border-radius: 12px; }
+  :global(.news-section) .news-body { padding: 20px 12px 12px; }
+  :global(.news-section) .news-body h3,
+  :global(.news-section) .news-body h3 a { color: white; }
+  :global(.news-section) .news-body h3 a:hover { color: #d7e8ff; }
+  :global(.news-section) .news-meta p,
+  :global(.news-section) .news-excerpt { color: #e5eefb; }
+  :global(.news-section) .news-meta svg { color: #c4ddff; }
+  :global(.news-section) .news-more { background: #ffffffeb; color: var(--navy); }
+  :global(.news-section) .news-more:hover { background: white; }
   .news-image {
     position: relative;
     display: block;

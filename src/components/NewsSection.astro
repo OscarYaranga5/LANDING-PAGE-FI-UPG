@@ -14,6 +14,7 @@ import { news } from '../data/news';
     <header class="news-heading">
       <SectionTitle
         id="news-title"
+        theme="dark"
         primary="Últimas noticias."
         secondary="Conocimiento que conecta."
       />
@@ -27,7 +28,27 @@ import { news } from '../data/news';
 
 <style>
   .news-section {
-    background: var(--white);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 82% 12%, #3969a6 0, transparent 42%),
+      radial-gradient(circle at 14% 88%, #234e8e 0, transparent 46%),
+      #101e3d;
+    color: white;
+  }
+  .news-section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: min(46vw, 640px);
+    aspect-ratio: 1;
+    right: -8%;
+    top: 10%;
+    border-radius: 50%;
+    background: #79a8e655;
+    filter: blur(70px);
+    pointer-events: none;
   }
   .news-heading {
     margin-bottom: 46px;
@@ -41,8 +62,8 @@ import { news } from '../data/news';
     min-height: 52px;
     margin-top: 52px;
     padding: 13px 22px;
-    background: var(--blue);
-    color: white;
+    background: #ffffffee;
+    color: var(--navy);
     border-radius: 100px;
     text-transform: uppercase;
     font-size: 0.85rem;
@@ -51,7 +72,7 @@ import { news } from '../data/news';
     transition: background 0.2s;
   }
   .news-all:hover {
-    background: var(--blue-hover);
+    background: white;
   }
   @media (max-width: 767px) {
     .news-heading {
