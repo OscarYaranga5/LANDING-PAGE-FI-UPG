@@ -24,12 +24,12 @@ La compilación genera los archivos estáticos en `dist/`.
 
 El inicio muestra el bloque «¿Por qué estudiar en Posgrado UNDC?» después del catálogo de programas.
 
-- `src/data/discover.ts`: títulos, fotografías, encuadres y destinos de las cinco tarjetas.
-- `src/components/DiscoverCards.astro`: estructura accesible y estilos responsive del bloque.
+- `src/data/discover.ts`: títulos, descripciones, iconos y destinos de las cinco tarjetas.
+- `src/components/DiscoverCards.astro`: estructura accesible, fotografía de la Casa de la Cultura y estilos responsive del bloque.
 - `src/pages/index.astro`: ubicación del componente en la portada.
 - `src/pages/investigacion.astro` y `src/pages/comunidad.astro`: nuevas páginas de destino.
 
-Cada tarjeta utiliza un único enlace nativo que cubre su superficie completa. El botón visual es un `span` para evitar controles interactivos anidados. Funciona con teclado y sin JavaScript. Al cambiar un destino, crear primero su página en `src/pages/`.
+Cada tarjeta utiliza un único enlace nativo que cubre su superficie completa. La llamada a la acción es un `span` para evitar controles interactivos anidados. Funciona con teclado y sin JavaScript. Al cambiar un destino, crear primero su página en `src/pages/`.
 
 ## Contenido e identidad
 

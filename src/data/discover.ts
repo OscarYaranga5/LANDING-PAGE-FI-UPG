@@ -1,34 +1,33 @@
-// Cada tarjeta debe apuntar a una página existente. Separamos los datos de la
-// presentación para cambiar títulos, fotografías y destinos desde un solo lugar.
+// Cada tarjeta enlaza a una página existente del sitio.
 export const discoverCards = [
   {
     title: 'Nuestra unidad de posgrado',
+    description: 'Conoce la unidad y su propósito dentro de la Facultad de Ingeniería.',
     href: '/nosotros/',
-    image: '/images/comunidad.webp',
-    position: '35% center',
+    icon: 'pin',
   },
   {
     title: 'Formación especializada',
+    description: 'Explora los programas y elige el que se ajusta a tus metas.',
     href: '/programas/',
-    image: '/images/docencia.webp',
-    position: 'center',
+    icon: 'book',
   },
   {
     title: 'Investigación con propósito',
+    description: 'Consulta recursos de investigación de la universidad.',
     href: '/investigacion/',
-    image: '/images/administracion.webp',
-    position: 'center',
+    icon: 'spark',
   },
   {
     title: 'Comunidad académica',
+    description: 'Encuentra los servicios y espacios para estudiantes de posgrado.',
     href: '/comunidad/',
-    image: '/images/gestion.webp',
-    position: 'center',
+    icon: 'globe',
   },
   {
     title: 'Orientación para tu futuro',
+    description: 'Resuelve tus dudas sobre programas y admisión.',
     href: '/contacto/',
-    image: '/images/comunidad.webp',
-    position: '85% center',
+    icon: 'mail',
   },
-];
+] as const;
